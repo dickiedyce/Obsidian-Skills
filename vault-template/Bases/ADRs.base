@@ -1,0 +1,49 @@
+filters:
+  - file.hasTag("adr")
+properties:
+  adr:
+    displayName: "#"
+  title:
+    displayName: Title
+  status:
+    displayName: Status
+  date:
+    displayName: Date
+  deciders:
+    displayName: Deciders
+views:
+  - type: table
+    name: All ADRs
+    order:
+      - note.adr
+      - note.title
+      - note.status
+      - note.date
+      - note.deciders
+  - type: table
+    name: Active
+    filters:
+      or:
+        - 'status == "proposed"'
+        - 'status == "accepted"'
+    order:
+      - note.adr
+      - note.title
+      - note.status
+      - note.date
+  - type: table
+    name: Superseded
+    filters:
+      - 'status == "superseded"'
+    order:
+      - note.adr
+      - note.title
+      - note.date
+  - type: table
+    name: Deprecated
+    filters:
+      - 'status == "deprecated"'
+    order:
+      - note.adr
+      - note.title
+      - note.date

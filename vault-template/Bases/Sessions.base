@@ -1,0 +1,34 @@
+filters:
+  - file.hasTag("session")
+properties:
+  project:
+    displayName: Project
+  status:
+    displayName: Status
+  date:
+    displayName: Date
+views:
+  - type: table
+    name: All Sessions
+    order:
+      - file.name
+      - note.project
+      - note.status
+      - note.date
+  - type: table
+    name: Active
+    filters:
+      - 'status == "active"'
+    order:
+      - file.name
+      - note.project
+      - note.date
+  - type: table
+    name: Recent
+    filters:
+      - 'file.mtime > now() - "14 days"'
+    order:
+      - file.name
+      - note.project
+      - note.status
+      - note.date

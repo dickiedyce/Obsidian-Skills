@@ -1,0 +1,53 @@
+filters:
+  - file.hasTag("review")
+properties:
+  title:
+    displayName: Review
+  pr:
+    displayName: PR
+  repo:
+    displayName: Repository
+  author:
+    displayName: Author
+  reviewer:
+    displayName: Reviewer
+  status:
+    displayName: Status
+  date:
+    displayName: Date
+views:
+  - type: table
+    name: All Reviews
+    order:
+      - note.title
+      - note.pr
+      - note.repo
+      - note.status
+      - note.date
+  - type: table
+    name: In Progress
+    filters:
+      - 'status == "in-progress"'
+    order:
+      - note.title
+      - note.pr
+      - note.repo
+      - note.date
+  - type: table
+    name: Complete
+    filters:
+      - 'status == "complete"'
+    order:
+      - note.title
+      - note.pr
+      - note.repo
+      - note.date
+  - type: table
+    name: Closed
+    filters:
+      - 'status == "closed"'
+    order:
+      - note.title
+      - note.pr
+      - note.repo
+      - note.date

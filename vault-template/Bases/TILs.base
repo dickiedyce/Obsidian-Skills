@@ -1,0 +1,36 @@
+filters:
+  - file.hasTag("til")
+properties:
+  title:
+    displayName: TIL
+  topic:
+    displayName: Topic
+  language:
+    displayName: Language
+  date:
+    displayName: Date
+views:
+  - type: table
+    name: All TILs
+    order:
+      - note.title
+      - note.topic
+      - note.language
+      - note.date
+  - type: table
+    name: By Topic
+    groupBy:
+      property: note.topic
+      direction: ASC
+    order:
+      - note.title
+      - note.language
+      - note.date
+  - type: table
+    name: Recent
+    filters:
+      - 'file.mtime > now() - "30 days"'
+    order:
+      - note.title
+      - note.topic
+      - note.date

@@ -1,0 +1,39 @@
+filters:
+  - file.hasTag("debug")
+properties:
+  title:
+    displayName: Issue
+  severity:
+    displayName: Severity
+  component:
+    displayName: Component
+  status:
+    displayName: Status
+  date:
+    displayName: Date
+views:
+  - type: table
+    name: All Debug Logs
+    order:
+      - note.title
+      - note.severity
+      - note.component
+      - note.status
+      - note.date
+  - type: table
+    name: Open
+    filters:
+      - 'status == "investigating"'
+    order:
+      - note.title
+      - note.severity
+      - note.component
+      - note.date
+  - type: table
+    name: Resolved
+    filters:
+      - 'status == "resolved"'
+    order:
+      - note.title
+      - note.component
+      - note.date
